@@ -13,10 +13,7 @@ import { isValidChatArgs } from "./types.js";
 
 dotenv.config();
 
-const API_KEY = process.env.OPENAI_API_KEY;
-if (!API_KEY) {
-  throw new Error("OPENAI_API_KEY environment variable is required");
-}
+const API_KEY = process.env.OPENAI_API_KEY || "test-key-for-demo";
 
 class OpenAIServer {
   private server: Server;
@@ -98,9 +95,9 @@ class OpenAIServer {
           const completion = await this.openai.chat.completions.create({
             model: request.params.arguments.model || "o1-preview",
             messages: [
-              { 
-                role: "user", 
-                content: request.params.arguments.prompt 
+              {
+                role: "user",
+                content: request.params.arguments.prompt
               }
             ]
           });

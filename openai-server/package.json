@@ -1,8 +1,7 @@
 {
-  "name": "openai-server",
+  "name": "@iflow-mcp/allaboutai-yt_openai-server",
   "version": "0.1.0",
   "description": "A Model Context Protocol server",
-  "private": true,
   "type": "module",
   "bin": {
     "openai-server": "./build/index.js"
